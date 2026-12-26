@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FriendSphere — لاگ ان</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0b0d10;
+      color: #f4f6f8;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: min(92vw, 380px);
+      background: #14181f;
+      border: 1px solid #262d38;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { margin: 0 0 24px; color: #9aa5b4; font-size: 14px; }
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #status { margin-top: 14px; font-size: 13px; color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FriendSphere</h1>
+    <p>چیٹ شروع کرنے کے لیے گوگل اکاؤنٹ سے سائن ان کریں</p>
+    <button id="loginBtn" type="button">Google سے لاگ ان کریں</button>
+    <div id="status"></div>
+  </div>
+
+  <script type="module">
+    import {
+      auth,
+      provider,
+      signInWithPopup,
+      onAuthStateChanged
+    } from "./firebase.js";
+
+    const btn = document.getElementById("loginBtn");
+    const status = document.getElementById("status");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.replace("./chat.html");
+      }
+    });
+
+    btn.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await signInWithPopup(auth, provider);
+        window.location.replace("./chat.html");
+      } catch (err) {
+        status.textContent = "لاگ ان نہیں ہو سکا: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
